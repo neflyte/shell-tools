@@ -4,6 +4,10 @@ using module ./PythonOptions.psm1
 using module ./Helpers.psm1
 
 class Python : ToolBase {
+    static [PythonOptions] NewOptions() {
+        return [PythonOptions]::new()
+    }
+
     Python() {
         $this.Name = 'Python'
         $this.Description = 'Python programming language'
@@ -20,6 +24,7 @@ class Python : ToolBase {
             return $false
         }
 
+        Write-Verbose "Read ${pipConfigFile}"
         $pipConfig = Import-Ini -Path $pipConfigFile -ErrorAction SilentlyContinue
         if (-not($?)) {
             return $false
@@ -49,6 +54,13 @@ class Python : ToolBase {
             $pipConfig['global']['index-url'] = $renderedUrl
         }
 
+        if ($authOptions.Backup) {
+            $backupFile = "${pipConfigFile}.$(Get-Date -Format FileDateTimeUniversal).bak"
+            Write-Verbose "Backup ${pipConfigFile} to ${backupFile}"
+            Copy-Item -Path $pipConfigFile -Destination $backupFile -Force -ErrorAction SilentlyContinue
+        }
+
+        Write-Verbose "Write ${pipConfigFile}"
         Export-Ini -Path $pipConfigFile -InputObject $pipConfig -ErrorAction SilentlyContinue
         return $?
     }
@@ -64,6 +76,7 @@ class Python : ToolBase {
             return $true
         }
 
+        Write-Verbose "Read ${pipConfigFile}"
         $pipConfig = Import-Ini -Path $pipConfigFile -ErrorAction SilentlyContinue
         if (-not($?)) {
             return $false
@@ -79,6 +92,7 @@ class Python : ToolBase {
             $pipConfig['global'].Remove('index-url')
         }
 
+        Write-Verbose "Write ${pipConfigFile}"
         Export-Ini -Path $pipConfigFile -InputObject $pipConfig -ErrorAction SilentlyContinue
         return $?
     }

@@ -4,4 +4,5 @@ class OptionsBase {
     [string]$Url
     [string]$Username
     [SecureString]$Password
+    [switch]$Backup
 }

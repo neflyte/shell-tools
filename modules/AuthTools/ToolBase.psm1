@@ -1,6 +1,10 @@
 using module ./OptionsBase.psm1
 
 class ToolBase {
+    static [OptionsBase] NewOptions() {
+        return [OptionsBase]::new()
+    }
+
     [string]$Name
     [string]$Description
 
