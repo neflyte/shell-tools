@@ -1,6 +1,5 @@
 using module ./ToolBase.psm1
 using module ./OptionsBase.psm1
-using module ./PythonOptions.psm1
 using module ./Helpers.psm1
 
 class PythonOptions : OptionsBase {
