@@ -42,8 +42,15 @@ function Set-ToolAuth {
             continue
         }
         Write-Verbose "Set auth for tool ${tool}"
-        $toolObj = [ToolBase]$global:AuthToolsToolRegistry[$tool]
-        $success = $toolObj.SetAuth($authOptions)
+        $toolObj = $global:AuthToolsToolRegistry[$tool]
+        $toolOpts = $authOptions.Clone()
+        if ($ToolOptions[$tool]) {
+            foreach ($toolOpt in $ToolOptions[$tool].Keys) {
+                $toolOpts[$toolOps] = $ToolOptions[$tool][$toolOpt]
+            }
+        }
+        $toolOptsObj = $toolObj.NewOptions($toolOpts)
+        $success = $toolObj.SetAuth($toolOptsObj)
         if (-not($success)) {
             Write-Error "Failed to set auth for tool ${tool}"
         }

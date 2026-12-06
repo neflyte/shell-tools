@@ -3,17 +3,28 @@ using module ./OptionsBase.psm1
 using module ./PythonOptions.psm1
 using module ./Helpers.psm1
 
-class Python : ToolBase {
-    static [PythonOptions] NewOptions() {
-        return [PythonOptions]::new()
-    }
+class PythonOptions : OptionsBase {
+    [bool]$UseExtraUrl
+}
 
+class Python : ToolBase {
     Python() {
         $this.Name = 'Python'
         $this.Description = 'Python programming language'
     }
 
+    [OptionsBase] NewOptions([hashtable]$opts) {
+        if ($null -eq $opts) {
+            throw 'NewOptions: opts cannot be null'
+        }
+        return [PythonOptions]$opts
+    }
+
     [bool] ApplyAuth([OptionsBase]$authOptions) {
+        if ($null -eq $authOptions) {
+            throw 'authOptions cannot be null'
+        }
+
         if (-not($authOptions -is [PythonOptions])) {
             return $false
         }
@@ -66,6 +77,10 @@ class Python : ToolBase {
     }
 
     [bool] RemoveAuth([OptionsBase]$authOptions) {
+        if ($null -eq $authOptions) {
+            throw 'authOptions cannot be null'
+        }
+
         if (-not($authOptions -is [PythonOptions])) {
             return $false
         }
