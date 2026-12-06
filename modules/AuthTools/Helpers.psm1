@@ -7,4 +7,12 @@ class Helpers {
             Replace('{Username}', $opts.Username).
             Replace('{Password}', (ConvertFrom-SecureString $opts.Password -AsPlainText))
     }
+
+    static [string] EncodePassword([SecureString]$password) {
+        return [Convert]::ToBase64String(
+            [Text.Encoding]::UTF8.GetBytes(
+                $(ConvertFrom-SecureString $password -AsPlainText)
+            )
+        )
+    }
 }
